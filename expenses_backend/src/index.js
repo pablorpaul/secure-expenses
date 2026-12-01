@@ -114,7 +114,9 @@ app.post('/api/users/dependents', authMiddleware, Users.createDependent);
 async function main() {
     try {
         await sequelize.authenticate();
-        await sequelize.sync({ alter: true });
+        if (process.env.NODE_ENV !== 'production') {
+            await sequelize.sync({ alter: true });
+        }
         await UserController.migrateLegacyPasswords();
         console.log('Conexão com o banco de dados estabelecida e senhas legadas protegidas.');
         app.listen(PORT, () => {
