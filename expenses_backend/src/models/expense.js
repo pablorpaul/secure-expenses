@@ -228,6 +228,12 @@ class ExpenseModel {
             return sumCategory;
     }
 
+    async countByCategory(categoryId) {
+        return await Expense.count({
+            where: { categoryId }
+        });
+    }
+
     async getCount(userIds) {
         return await Expense.count({
             where: { userId: { [Op.in]: userIds } }

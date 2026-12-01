@@ -1,4 +1,5 @@
 const CategoryModel = require('../models/category.js');
+const ExpenseModel = require('../models/expense.js');
 
 class Category {
     constructor(){
@@ -37,6 +38,10 @@ class Category {
             throw new Error("Expense not found");
         }
         return category;
+    }
+
+    async countExpenses(id){
+        return await ExpenseModel.countByCategory(id);
     }
 
     async delete(id){
